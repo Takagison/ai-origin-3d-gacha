@@ -1,0 +1,20 @@
+{
+  "name": "ai-origin-3d-gacha",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Zero-framework single-file 3D holographic AI character gacha simulator with damped foil tear physics, Web Audio synthesis, 360-degree optical inspection studio, and stardust crafting.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/gacha.test.mjs",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "keywords": [
+    "gacha",
+    "3d-cards",
+    "web-audio",
+    "liquid-glass",
+    "vanilla-js",
+    "mlh",
+    "open-source"
+  ]
+}
