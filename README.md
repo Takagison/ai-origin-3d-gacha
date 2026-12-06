@@ -2,7 +2,15 @@
 
 > **Zero-framework single-file HTML** 3D collectible trading card simulator featuring 8 AI character factions (31 HD cards), Apple-style Liquid Glass UI, stick-slip damped foil pack tearing, procedural Web Audio API sound synthesis, 5 optical craft materials, 360° 3D card inspection, and a Stardust dismantling/crafting loop.
 
-[中文简介](#中文简介) · [Features](#features) · [Quick Start](#quick-start) · [Drop Rates & Pity](#drop-rates--pity) · [Tests](#automated-tests)
+[中文简介](#中文简介) · [Screenshots](#screenshots) · [Features](#features) · [Quick Start](#quick-start) · [Drop Rates & Pity](#drop-rates--pity) · [Tests](#automated-tests)
+
+---
+
+## Screenshots
+
+| Pack Opening (Liquid Glass + 5/10 Pull) | 3D Optical Atelier (360° & 5 Craft Materials) | Starlight Collector Binder (31 HD Cards) |
+| :---: | :---: | :---: |
+| ![Pack Opening](./docs/screenshots/pack-desktop.png) | ![3D Studio](./docs/screenshots/studio-3d.png) | ![Collector Binder](./docs/screenshots/binder-desktop.png) |
 
 ---
 
