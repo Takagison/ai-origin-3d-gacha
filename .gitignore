@@ -3,3 +3,4 @@ node_modules/
 *.log
 *.mp4
 *.backup*.html
+!assets/cards/*.mp4

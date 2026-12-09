@@ -27,7 +27,7 @@ test('inline JavaScript parses cleanly without syntax errors', () => {
 test('all 31 card assets, pack covers, and card back exist on disk', () => {
   const script = extractScript(html);
   const palettes = extractPalettes(script);
-  assert.equal(palettes.length, 32, 'Expected 32 built-in AI ORIGIN cards');
+  assert.equal(palettes.length, 33, 'Expected 33 built-in AI ORIGIN cards');
 
   for (const required of ['assets/pack-cover.jpg', 'assets/pack-cover-10.jpg', 'assets/card-back.jpg']) {
     const fp = path.join(ROOT, required);
@@ -40,6 +40,7 @@ test('all 31 card assets, pack covers, and card back exist on disk', () => {
     const rel = card.image.replace(/^\.\//, '');
     const fp = path.join(ROOT, rel);
     assert.ok(fs.existsSync(fp) && fs.statSync(fp).size > 1024, `Missing card image: ${rel}`);
+    if (card.video) { const vfp = path.join(ROOT, card.video.replace(/^\.\//, '')); assert.ok(fs.existsSync(vfp) && fs.statSync(vfp).size > 10000, `Missing living card video: ${card.video}`); }
     assert.ok(!seenNos.has(card.no), `Duplicate card serial number: ${card.no}`);
     seenNos.add(card.no);
   }
@@ -57,7 +58,7 @@ test('weighted single-draw probabilities match theoretical distribution (100,000
     for (let i = 0; i < w; i++) pool.push(c);
   }
 
-  const counts = { N: 0, R: 0, SR: 0, SSR: 0 };
+  const counts = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
   const N_ROLLS = 100_000;
   for (let i = 0; i < N_ROLLS; i++) {
     const picked = pool[Math.floor(Math.random() * pool.length)];
@@ -65,10 +66,10 @@ test('weighted single-draw probabilities match theoretical distribution (100,000
   }
 
   // Theoretical: N=80/213 (37.56%), R=64/213 (30.05%), SR=48/213 (22.54%), SSR=21/213 (9.86%)
-  assert.ok(Math.abs(counts.N / N_ROLLS - 80 / 216) < 0.008, `N rate out of tolerance: ${counts.N / N_ROLLS}`);
-  assert.ok(Math.abs(counts.R / N_ROLLS - 64 / 216) < 0.008, `R rate out of tolerance: ${counts.R / N_ROLLS}`);
-  assert.ok(Math.abs(counts.SR / N_ROLLS - 48 / 216) < 0.008, `SR rate out of tolerance: ${counts.SR / N_ROLLS}`);
-  assert.ok(Math.abs(counts.SSR / N_ROLLS - 24 / 216) < 0.006, `SSR rate out of tolerance: ${counts.SSR / N_ROLLS}`);
+  assert.ok(Math.abs(counts.N / N_ROLLS - 80 / 217) < 0.008, `N rate out of tolerance: ${counts.N / N_ROLLS}`);
+  assert.ok(Math.abs(counts.R / N_ROLLS - 64 / 217) < 0.008, `R rate out of tolerance: ${counts.R / N_ROLLS}`);
+  assert.ok(Math.abs(counts.SR / N_ROLLS - 48 / 217) < 0.008, `SR rate out of tolerance: ${counts.SR / N_ROLLS}`);
+  assert.ok(Math.abs(counts.SSR / N_ROLLS - 24 / 217) < 0.006, `SSR rate out of tolerance: ${counts.SSR / N_ROLLS}`);
 });
 
 test('3-pack SSR+ pity guarantee never violates across 10,000 packs & allows duplicates', () => {
