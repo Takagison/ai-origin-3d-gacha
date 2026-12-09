@@ -987,6 +987,60 @@ body{background:#060714}
 /* ===== v17 · Living Animated UR Card (<video>) ===== */
 .card3d.full-bleed .art-bg video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);pointer-events:none}
 .live-pill{position:absolute;top:8px;left:8px;z-index:5;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;letter-spacing:.12em;background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 0 12px rgba(245,158,11,.7);pointer-events:none}
+
+/* ===== v18 · 3.2s Cinematic UR Ultimate Reveal Ceremony ===== */
+.ur-ceremony{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;perspective:1400px;overflow:hidden;user-select:none}
+.ur-ceremony.show{display:flex}
+.ur-backdrop{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(54,24,96,.82),rgba(4,5,16,.96) 68%);backdrop-filter:blur(18px);opacity:0;transition:opacity .45s ease}
+.ur-ceremony.show .ur-backdrop{opacity:1}
+.ur-pillar{position:absolute;top:0;bottom:0;left:50%;width:12px;transform:translateX(-50%) scaleX(0);background:linear-gradient(90deg,transparent,rgba(216,180,254,.55),#fff9de 50%,rgba(103,232,249,.55),transparent);filter:blur(10px);opacity:0;transition:transform 1.1s ease,opacity .8s ease}
+.ur-ceremony.phase-1 .ur-pillar{transform:translateX(-50%) scaleX(9);opacity:.55}
+.ur-ceremony.phase-2 .ur-pillar{transform:translateX(-50%) scaleX(22);opacity:.9}
+.ur-ceremony.phase-3 .ur-pillar{transform:translateX(-50%) scaleX(3.5);opacity:1;filter:blur(4px);transition:transform .55s cubic-bezier(.7,0,.9,.3)}
+.ur-ceremony.revealed .ur-pillar{transform:translateX(-50%) scaleX(120);opacity:0;transition:transform .9s ease-out,opacity .9s ease-out}
+
+.ur-rings{position:absolute;left:50%;top:46%;width:640px;height:640px;margin:-320px 0 0 -320px;pointer-events:none;transition:transform .6s cubic-bezier(.65,0,.85,.3),opacity .6s ease}
+.ur-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(253,230,138,.7);box-shadow:0 0 28px rgba(253,230,138,.45),inset 0 0 24px rgba(192,132,252,.35)}
+.ur-ring.r1{border-style:dashed;animation:urSpin 7s linear infinite}
+.ur-ring.r2{inset:58px;border-color:rgba(216,180,254,.8);border-width:1.5px;animation:urSpinRev 4.8s linear infinite}
+.ur-ring.r3{inset:124px;border-color:rgba(103,232,249,.78);border-style:dotted;border-width:3px;animation:urSpin 3.2s linear infinite}
+.ur-ceremony.phase-2 .ur-ring.r1{animation-duration:2.2s}
+.ur-ceremony.phase-2 .ur-ring.r2{animation-duration:1.5s}
+.ur-ceremony.phase-2 .ur-ring.r3{animation-duration:1.0s}
+.ur-ceremony.phase-3 .ur-rings{transform:scale(.18);opacity:1}
+.ur-ceremony.revealed .ur-rings{transform:scale(2.4);opacity:0;transition:transform 1.1s cubic-bezier(.16,.84,.24,1),opacity 1s ease-out}
+@keyframes urSpin{to{transform:rotate(360deg)}}
+@keyframes urSpinRev{to{transform:rotate(-360deg)}}
+
+.ur-sparks{position:absolute;left:50%;top:46%;pointer-events:none}
+.ur-sparks i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff8d6;box-shadow:0 0 12px 3px #fde68a,0 0 22px #c084fc;opacity:0;animation:urSuck 1.15s var(--sd,0s) cubic-bezier(.55,.05,.85,.35) infinite}
+.ur-ceremony.revealed .ur-sparks{opacity:0;transition:opacity .3s}
+@keyframes urSuck{0%{transform:translate(var(--sx),var(--sy)) scale(1.4);opacity:0}20%{opacity:1}100%{transform:translate(0,0) scale(.2);opacity:0}}
+
+.ur-stage-wrap{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px}
+.ur-status{font-family:Georgia,"PingFang SC",serif;font-size:13px;letter-spacing:.32em;color:#fde68a;text-shadow:0 0 16px rgba(253,230,138,.75);transition:opacity .35s}
+.ur-ceremony.revealed .ur-status{opacity:0}
+
+.ur-hero-card{position:relative;width:clamp(240px,28vw,336px);aspect-ratio:.67;transform-style:preserve-3d;transform:scale(.82) rotateY(0deg);transition:transform 1.5s cubic-bezier(.16,.88,.22,1)}
+.ur-ceremony.phase-1 .ur-hero-card{animation:urBreath 1.2s ease-in-out infinite}
+.ur-ceremony.phase-2 .ur-hero-card{animation:urTremble .16s linear infinite}
+.ur-ceremony.phase-3 .ur-hero-card{animation:urImplode .72s cubic-bezier(.6,0,.9,.3) forwards}
+.ur-ceremony.revealed .ur-hero-card{animation:none;transform:scale(1.06) rotateY(540deg)}
+@keyframes urBreath{0%,100%{transform:scale(.84) translateY(0)}50%{transform:scale(.9) translateY(-8px)}}
+@keyframes urTremble{0%{transform:scale(.94) translate(-3px,2px) rotate(-1.2deg)}25%{transform:scale(.96) translate(4px,-2px) rotate(1.4deg)}50%{transform:scale(.95) translate(-4px,-2px) rotate(-1.5deg)}75%{transform:scale(.97) translate(3px,3px) rotate(1.3deg)}100%{transform:scale(.94) translate(-3px,2px) rotate(-1.2deg)}}
+@keyframes urImplode{0%{transform:scale(.98)}75%{transform:scale(.78) rotateY(14deg)}100%{transform:scale(.72) rotateY(0deg)}}
+
+.ur-face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ur-face.ur-back{border:2.5px solid #fde68a;box-shadow:0 0 40px rgba(253,230,138,.75),0 0 90px rgba(192,132,252,.65)}
+.ur-ceremony.phase-2 .ur-face.ur-back{box-shadow:0 0 65px 14px rgba(253,230,138,.95),0 0 130px 28px rgba(236,72,153,.75)}
+.ur-face.ur-front{transform:rotateY(180deg);border:2.5px solid #fff3c4;box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 70px 12px rgba(253,230,138,.85),0 0 130px 24px rgba(168,85,247,.55)}
+
+.ur-title-box{text-align:center;opacity:0;transform:translateY(22px);pointer-events:none;transition:opacity .65s .55s ease,transform .65s .55s cubic-bezier(.2,.8,.2,1)}
+.ur-ceremony.revealed .ur-title-box{opacity:1;transform:translateY(0);pointer-events:auto}
+.ur-badge-line{font-size:11px;letter-spacing:.34em;color:#fde68a;margin-bottom:6px;text-shadow:0 0 12px rgba(253,230,138,.7)}
+.ur-title-box h2{margin:0 0 16px;font-family:Georgia,serif;font-size:clamp(22px,2.8vw,34px);letter-spacing:.14em;color:#fff;text-shadow:0 2px 18px rgba(168,85,247,.8)}
+.ur-actions{display:flex;gap:12px;justify-content:center}
+@media(max-width:760px){.ur-rings{width:380px;height:380px;margin:-190px 0 0 -190px}.ur-hero-card{width:min(68vw,270px)}}
 </style>
 </head>
 <body>
@@ -1030,15 +1084,22 @@ body{background:#060714}
 <section class="screen active" id="packScreen" aria-label="撕包抽卡"><div class="pack-copy"><div class="section-kicker">THE FIRST LIGHT OF A NEW STORY</div><h1 class="section-title">拆开一段未被写下的命运</h1><div class="section-sub">每一张卡，都是通往异世界的一扇门</div></div><div class="pack-scene" id="packScene"><div class="draw-mode-rail" id="drawModeRail" role="group" aria-label="抽卡数量切换"><span class="liquid-indicator-v" aria-hidden="true"></span><button type="button" data-count="5" class="active"><b>5 抽</b><small>标准包</small></button><button type="button" data-count="10"><b>10 抽</b><small>豪华包</small></button></div><div class="orbit"></div><div class="floor-light"></div><div class="prism" id="prism"></div><div class="eject-layer" id="ejectLayer" aria-hidden="true"></div><div class="pack-contact" id="packContact"></div><div class="pack-float" id="packFloat"><div class="pack" id="pack" role="button" tabindex="0" aria-label="点击，或沿顶部虚线向右拖动撕开卡包"><div class="pack-body"><div class="pp-rays"></div><div class="pp-band">NOCTURNE · TRADING CARD GAME</div><div class="pp-window" id="packArt"></div><div class="pp-badge"><b>SSR+</b><small>必得一张</small></div><div class="pp-logo">NOCTURNE<small>奇幻典藏 · 星辉补充包</small></div><div class="pp-factions">✦☀❄❀</div><div class="pp-seal"></div><div class="pp-meta"><span>5 CARDS</span><i></i><span>VOL. I · FOIL</span></div><div class="pack-wrinkle top"></div><div class="pack-wrinkle bottom"></div><div class="pack-pillow"></div><div class="pack-holo"></div><div class="pack-sheen"></div></div><div class="crimp crimp-bottom"></div><div class="tear-glow"></div><div class="crimp crimp-top"></div><div class="tear-guide"></div><div class="tear-tip"></div><div class="tear-flap-wrap"><div class="tear-flap-in"></div></div></div></div></div><div class="pack-footer"><div class="pity-row"><div class="pity-badge" id="pityBadge"></div><button type="button" class="stats-trigger" id="openStats">📊 概率与统计</button></div><div class="pack-hint" id="packHint">沿顶部虚线 <b>向右拖动</b> 撕开 · 或点击卡包自动开启</div></div></section>
 <section class="screen" id="revealScreen" aria-label="五连翻牌"><div class="reveal-head"><div class="section-kicker">FIVE DESTINIES IN YOUR HANDS</div><h1 class="section-title">命运，逐张揭晓</h1><div class="section-sub">点击卡背翻开 · 点击正面进入鉴赏台</div></div><div class="five-row" id="fiveRow"></div><div class="reveal-actions"><button class="gold-button" id="flipAll" type="button">一键翻开</button><button class="outline-button" id="drawAgain" type="button">再抽一包</button></div><p class="reveal-tip">N / R / SR / SSR / UR · AI ORIGIN 典藏卡面</p></section>
 <section class="screen" id="detailScreen" aria-label="3D 卡面鉴赏台"><div class="detail-wrap"><div class="theater" id="theater"><div class="theater-light"></div><div class="light-ribbon"></div><div class="light-ribbon second"></div><div class="detail-bar"><button class="ghost" id="detailBack" type="button">← 返回</button><span class="eyeline">AI ORIGIN · CARD EXHIBITION</span><button class="ghost clean-toggle" id="toggleClean" type="button">✦ 纯净展厅</button></div><div class="detail-card-holder" id="detailHolder"><div class="card3d" id="card3d" data-material="cold"><div class="card-face front"><div class="art-bg" id="artBg"></div><div class="card-engrave"></div><div class="art-character" id="artCharacter"></div><div class="card-holo"><canvas class="sand-canvas" id="sandCanvas" aria-hidden="true"></canvas></div><div class="card-frame" id="cardFrame"></div><div class="card-chip" id="detailRarity">SSR</div><div class="card-caption"><h2 id="detailName"></h2><p id="detailMeta"></p></div></div><div class="card-face reverse"><img src="./assets/card-back.jpg" alt="AI ORIGIN 卡背" class="full-card-img"></div><div class="card-edge left"></div><div class="card-edge right"></div><div class="card-edge top"></div><div class="card-edge bottom"></div></div></div><div class="spin-hint">按住卡牌左右拖拽 360° 旋转 · 双击回正</div><div class="podium"></div><div class="detail-thumbs" id="detailThumbs"></div></div><button type="button" class="mob-drawer-btn" id="mobDrawerBtn" aria-expanded="false">⚙ 工艺与光学参数 ▲</button><aside class="control-panel" id="controlPanel"><div class="mob-drawer-bar"><span class="mob-drawer-grip"></span><button type="button" class="mob-drawer-close" id="mobDrawerClose">收起 ▼</button></div><div class="panel-kicker">OPTICAL ATELIER</div><h2 class="panel-heading">光学与工艺精调</h2><div class="panel-note">每一项调整都会实时作用于卡面</div><div class="panel-section"><div class="panel-label">实体工艺材质</div><div class="material-grid" id="materialGrid"><button type="button" data-material="cold"><span>▨</span>冷烫</button><button type="button" data-material="starlight"><span>✧</span>折光星闪</button><button type="button" data-material="rainbow"><span>◈</span>八色炫彩</button><button type="button" data-material="relief"><span>❖</span>光刻浮雕</button><button type="button" data-material="quicksand"><span>⋆</span>流沙反射</button></div></div><div class="panel-section"><div class="panel-label">展示视角</div><div class="segmented" id="viewModes"><button type="button" data-view="normal">常规</button><button type="button" data-view="macro">微距</button><button type="button" data-view="back">背面</button><button type="button" data-view="spin">360°</button></div></div><div class="panel-section"><div class="panel-label">混合与灯光</div><div class="segmented" id="lightModes"><button type="button" data-light="auto">自动跟随指针</button><button type="button" data-light="manual">自定义角度</button></div></div><div class="panel-section" id="sliders"><div class="panel-label">光学精调</div></div><div class="panel-bottom"><button class="outline-button" id="resetOptics" type="button">恢复默认参数</button></div></aside></div></section>
-<section class="screen" id="bookScreen" aria-label="双页卡册"><div class="book-top"><div><div class="section-kicker">THE ARCHIVE OF WONDERS</div><h1 class="section-title">实体典藏卡册</h1><div class="section-sub">已珍藏 <span id="collectionCount">0</span> / <span id="totalCount">33</span> 张卡牌</div></div><div class="filters"><span class="select-shell"><select id="groupFilter" aria-label="按 IP 分组筛选"></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></span><span class="select-shell"><select id="rarityFilter" aria-label="按稀有度筛选"><option value="all">全部稀有度</option><option>N</option><option>R</option><option>SR</option><option>SSR</option><option>UR</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></span><button class="gold-button" id="collectAll" type="button">一键全收</button></div></div><div class="book-stage"><div class="book" id="book"><div class="page left"><div class="page-title">✦ · LEFT PAGE · ✦</div><div class="slots" id="leftSlots"></div></div><div class="page right"><div class="page-title">✦ · RIGHT PAGE · ✦</div><div class="slots" id="rightSlots"></div></div></div><div class="book-controls"><button class="outline-button" id="pagePrev" type="button">上一页</button><span id="pageIndicator">01 / 01</span><button class="outline-button" id="pageNext" type="button">下一页</button></div></div></section>
+<section class="screen" id="bookScreen" aria-label="双页卡册"><div class="book-top"><div><div class="section-kicker">THE ARCHIVE OF WONDERS</div><h1 class="section-title">实体典藏卡册</h1><div class="section-sub">已珍藏 <span id="collectionCount">0</span> / <span id="totalCount">40</span> 张卡牌</div></div><div class="filters"><span class="select-shell"><select id="groupFilter" aria-label="按 IP 分组筛选"></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></span><span class="select-shell"><select id="rarityFilter" aria-label="按稀有度筛选"><option value="all">全部稀有度</option><option>N</option><option>R</option><option>SR</option><option>SSR</option><option>UR</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></span><button class="gold-button" id="collectAll" type="button">一键全收</button></div></div><div class="book-stage"><div class="book" id="book"><div class="page left"><div class="page-title">✦ · LEFT PAGE · ✦</div><div class="slots" id="leftSlots"></div></div><div class="page right"><div class="page-title">✦ · RIGHT PAGE · ✦</div><div class="slots" id="rightSlots"></div></div></div><div class="book-controls"><button class="outline-button" id="pagePrev" type="button">上一页</button><span id="pageIndicator">01 / 01</span><button class="outline-button" id="pageNext" type="button">下一页</button></div></div></section>
 <section class="screen" id="bagScreen" aria-label="卡牌背包"><div class="bag-wrap"><div class="bag-top"><div><div class="section-kicker">STARDUST ALCHEMY · INVENTORY</div><h1 class="section-title">星尘背包与合成</h1><div class="section-sub">分解多余重复卡获取星尘（每张自动保留 1 张不破坏图鉴）</div></div><div class="dust-pill" id="dustPill"><span>✦ 星尘</span><b id="dustValue">0</b></div></div><div class="bag-toolbar"><div class="segmented bag-tabs" id="bagTabs"><button type="button" data-filter="dup" class="active">仅多余卡</button><button type="button" data-filter="all">全部持有</button></div><div class="bag-actions"><button class="outline-button" id="dismantleAll" type="button">一键分解多余卡</button><button class="outline-button craft-btn" id="craftNew" type="button">✦ 120 合成新卡</button><button class="gold-button" id="craftSSR" type="button">✦ 300 必出 SSR</button></div></div><div class="bag-grid" id="bagGrid"></div></div></section>
 </main></div>
 <div class="modal" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">创造你的典藏卡</h2><button class="close" id="closeModal" type="button" aria-label="关闭">×</button></div><div class="section-sub">图片保留在当前浏览器中；GIF 会在鉴赏台继续播放。</div><form id="customForm"><div class="form-grid"><label class="wide upload-zone"><b>＋ 上传角色图片或 GIF</b><small>PNG / JPG / WebP / GIF，最大 8 MB</small><img id="uploadPreview" class="upload-preview" alt="上传预览"><input id="customFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required></label><label>卡名<input id="customName" maxlength="18" placeholder="例如：星夜旅者" required></label><label>编号<input id="customNumber" maxlength="12" placeholder="例如：C-001" required></label><label>IP 分组<input id="customGroup" maxlength="20" placeholder="例如：我的幻想世界" required></label><label>稀有度<span class="select-shell"><select id="customRarity"><option>N</option><option>R</option><option selected>SR</option><option>SSR</option><option>UR</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></span></label><label class="wide">默认工艺材质<span class="select-shell"><select id="customMaterial"><option value="cold">冷烫</option><option value="starlight">折光星闪</option><option value="rainbow">八色炫彩</option><option value="relief">光刻浮雕</option><option value="quicksand">流沙反射</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></span></label></div><div class="modal-actions"><button class="ghost" id="cancelModal" type="button">取消</button><button class="gold-button" type="submit">加入卡册与抽卡池</button></div></form></div></div>
-<div class="modal" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle"><div class="modal-box stats-box"><div class="modal-head"><h2 id="statsTitle">抽卡概率与统计</h2><button class="close" id="closeStats" type="button" aria-label="关闭">×</button></div><div class="stats-grid" id="statsGrid"></div><div class="rates-list" id="ratesList"></div><div class="modal-actions"><button class="ghost danger-btn" id="resetArchive" type="button">重置存档</button><button class="gold-button" id="okStats" type="button">知道了</button></div></div></div><div class="flash" id="flash" aria-hidden="true"></div><label id="iosHaptic" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none"><input type="checkbox" switch></label><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsTitle"><div class="modal-box stats-box"><div class="modal-head"><h2 id="statsTitle">抽卡概率与统计</h2><button class="close" id="closeStats" type="button" aria-label="关闭">×</button></div><div class="stats-grid" id="statsGrid"></div><div class="rates-list" id="ratesList"></div><div class="modal-actions"><button class="ghost danger-btn" id="resetArchive" type="button">重置存档</button><button class="gold-button" id="okStats" type="button">知道了</button></div></div></div><div class="ur-ceremony" id="urCeremony" aria-hidden="true"><div class="ur-backdrop"></div><div class="ur-pillar"></div><div class="ur-rings"><div class="ur-ring r1"></div><div class="ur-ring r2"></div><div class="ur-ring r3"></div></div><div class="ur-sparks" id="urSparks"></div><div class="ur-stage-wrap"><div class="ur-status" id="urStatus">✦ ULTIMATE RESONANCE · 终极共鸣 ✦</div><div class="ur-hero-card" id="urHeroCard"><div class="ur-face ur-back"><img src="./assets/card-back.jpg" alt="" class="full-card-img"></div><div class="ur-face ur-front" id="urFrontMedia"></div></div><div class="ur-title-box" id="urTitleBox"><div class="ur-badge-line">✦ UR · ULTIMATE 终极降临 ✦</div><h2 id="urCardTitle"></h2><div class="ur-actions"><button type="button" class="gold-button" id="urInspectBtn">✦ 进入 3D 鉴赏</button><button type="button" class="outline-button" id="urCloseBtn">收下卡牌</button></div></div></div></div><div class="flash" id="flash" aria-hidden="true"></div><label id="iosHaptic" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none"><input type="checkbox" switch></label><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id);
 const PALETTES=[
   {name:"CLAUDE · ULTIMATE",group:"Claude",rarity:"UR",no:"UR-001",h:"#fde68a",a:"#f59e0b",b:"#2a160c",mark:"☀",material:"quicksand",image:"./assets/cards/claude-ultimate.jpg",video:"./assets/cards/claude-ultimate.mp4",fullBleed:true},
+  {name:"GPT · ULTIMATE",group:"ChatGPT",rarity:"UR",no:"UR-002",h:"#e9d5ff",a:"#9333ea",b:"#1e1b4b",mark:"✧",material:"rainbow",image:"./assets/cards/gpt-ultimate.jpg",video:"./assets/cards/gpt-ultimate.mp4",fullBleed:true},
+  {name:"GEMINI · ULTIMATE",group:"Gemini",rarity:"UR",no:"UR-003",h:"#ddd6fe",a:"#6366f1",b:"#1e1b4b",mark:"✦",material:"rainbow",image:"./assets/cards/gemini-ultimate.jpg",video:"./assets/cards/gemini-ultimate.mp4",fullBleed:true},
+  {name:"DEEPSEEK · ULTIMATE",group:"DeepSeek",rarity:"UR",no:"UR-004",h:"#93c5fd",a:"#2563eb",b:"#0f172a",mark:"🐳",material:"starlight",image:"./assets/cards/deepseek-ultimate.jpg",video:"./assets/cards/deepseek-ultimate.mp4",fullBleed:true},
+  {name:"QWEN · ULTIMATE",group:"Qwen",rarity:"UR",no:"UR-005",h:"#d8b4fe",a:"#7c3aed",b:"#1e1b4b",mark:"❖",material:"quicksand",image:"./assets/cards/qwen-ultimate.jpg",video:"./assets/cards/qwen-ultimate.mp4",fullBleed:true},
+  {name:"GROK · ULTIMATE",group:"Grok",rarity:"UR",no:"UR-006",h:"#fde68a",a:"#d97706",b:"#14110f",mark:"⚔",material:"relief",image:"./assets/cards/grok-ultimate.jpg",video:"./assets/cards/grok-ultimate.mp4",fullBleed:true},
+  {name:"GLM · ULTIMATE",group:"GLM",rarity:"UR",no:"UR-007",h:"#c4b5fd",a:"#6d28d9",b:"#141028",mark:"◇",material:"starlight",image:"./assets/cards/glm-ultimate.jpg",video:"./assets/cards/glm-ultimate.mp4",fullBleed:true},
+  {name:"KIMI · ULTIMATE",group:"Kimi",rarity:"UR",no:"UR-008",h:"#c7d2fe",a:"#4f46e5",b:"#0f172a",mark:"☾",material:"starlight",image:"./assets/cards/kimi-ultimate.jpg",video:"./assets/cards/kimi-ultimate.mp4",fullBleed:true},
 
   {name:"GPT · AWAKENING",group:"ChatGPT",rarity:"SSR",no:"AO-001",h:"#d8b4fe",a:"#7c3aed",b:"#1e1b4b",mark:"✧",material:"rainbow",image:"./assets/cards/gpt-awakening.jpg",fullBleed:true},
   {name:"CLAUDE · AWAKENING",group:"Claude",rarity:"SSR",no:"AO-002",h:"#fdba74",a:"#c2410c",b:"#2a160c",mark:"☀",material:"quicksand",image:"./assets/cards/claude-awakening.jpg",fullBleed:true},
@@ -1112,6 +1173,21 @@ const sound=(()=>{let ctx,master,comp,verbIn,noiseBuf,enabled=true,lastRustle=0;
     slide(at,i){if(!ok())return;i=i||0;swish(at,.21,.075,1300+i*140,3900,1.1);crinkle(at,.13,110,.022,.9);grain(at+.2,2600,.006,.13)},
     open(){if(!ok())return;const t=ctx.currentTime;rip(t,.1,.4,2300);crinkle(t,.24,360,.11,1.1);thump(t+.03,105,.18,.34);swish(t+.05,.6,.06,450,2600,.6,.3);[523.25,659.25,783.99,1046.5].forEach((hz,i)=>bell(t+.22+i*.065,hz,1.5,.045,.7));sparkle(t+.35,1.1,12,.018);for(let i=0;i<5;i++)api.slide(t+.42+i*.11,i)},
     charge(){if(!ok())return;const t=ctx.currentTime;swish(t,.66,.09,280,4400,1.4,.3);const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(880,t+.66);env(g,t,.55,.045,.7);o.connect(g);out(g,.4);o.start(t);o.stop(t+.74);crinkle(t+.2,.46,55,.03,1.4)},
+    urCharge(){if(!ok())return;const t=ctx.currentTime;
+      /* Accelerating heartbeats over 3.0s */
+      [0,.55,1.05,1.48,1.86,2.18,2.45,2.67,2.84].forEach((dt,i)=>{thump(t+dt,58+i*7,.22,.22+i*.028);thump(t+dt+.1,92+i*9,.12,.1+i*.012)});
+      /* 3.05s dual ascending cosmic tension risers */
+      [110,165,220].forEach((base,k)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=k===0?"sawtooth":"triangle";const lp=filt("lowpass",320,2.5);lp.frequency.setValueAtTime(280,t);lp.frequency.exponentialRampToValueAtTime(4800,t+3.02);o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*4.2,t+3.02);env(g,t,2.85,.032-k*.006,3.05);o.connect(lp);lp.connect(g);out(g,.45);o.start(t);o.stop(t+3.08)});
+      swish(t+.4,2.6,.11,220,5600,1.6,.45);
+      sparkle(t+1.1,1.9,18,.018);
+    },
+    urReveal(){if(!ok())return;const t=ctx.currentTime;
+      thump(t,52,1.1,.52);thump(t+.03,104,.55,.32);
+      swish(t,.95,.12,600,7200,.55,.55);
+      [523.25,659.25,783.99,987.77,1174.66,1567.98,2093.0].forEach((hz,i)=>bell(t+.08+i*.085,hz,2.4,.058-i*.004,.88));
+      bell(t+.55,261.63,3.2,.055,.92);bell(t+.58,523.25,3.0,.048,.92);
+      sparkle(t+.18,2.2,32,.028);
+    },
     flip(r){if(!ok())return;const t=ctx.currentTime;swish(t,.07,.13,3400,900,.8);grain(t+.055,1800,.012,.32);thump(t+.055,150,.06,.15);
       if(r==="N"){bell(t+.08,740,.42,.022,.25);return}
       if(r==="R"){bell(t+.08,880,.5,.028,.3);return}
@@ -1222,9 +1298,92 @@ function ssrBurst(cx,cy,isUR){screenShake();
   document.body.append(wrap);
   setTimeout(()=>wrap.remove(),1500);
 }
+let urQueue=[],urActive=false,urCurrentIdx=-1;
+function runUrCeremony(i,onDone){
+  const c=five[i],cer=$("urCeremony"),card=$("urHeroCard"),status=$("urStatus"),sparks=$("urSparks");
+  urActive=true;urCurrentIdx=i;
+  $("urFrontMedia").innerHTML=mediaTag(c,true);
+  $("urCardTitle").textContent=c.name;
+  sparks.innerHTML="";
+  for(let k=0;k<36;k++){
+    const sp=document.createElement("i");
+    const ang=(k/36)*Math.PI*2+(k%3)*.12,dist=260+((k*73)%280);
+    sp.style.setProperty("--sx",Math.cos(ang)*dist+"px");
+    sp.style.setProperty("--sy",Math.sin(ang)*dist+"px");
+    sp.style.setProperty("--sd",(k*.065).toFixed(2)+"s");
+    sparks.append(sp);
+  }
+  cer.className="ur-ceremony show phase-1";
+  cer.setAttribute("aria-hidden","false");
+  status.textContent="✦ ULTIMATE RESONANCE · 终极共鸣检测中 ✦";
+  sound.urCharge();
+  haptic([18,120,18,120,25]);
+
+  /* Stage 2 at 1.25s: rings accelerate + high-frequency card tremble */
+  setTimeout(()=>{
+    if(!urActive)return;
+    cer.classList.add("phase-2");
+    status.textContent="✦ SINGULARITY COLLAPSE · 维度坍缩蓄力 ✦";
+    haptic([20,70,20,70,35]);
+  },1250);
+
+  /* Stage 3 at 2.45s: singularity implosion + 0.15s breath silence before 3.20s detonation */
+  setTimeout(()=>{
+    if(!urActive)return;
+    cer.classList.add("phase-3");
+    status.textContent="✦ BREAKTHROUGH · 即将降临 ✦";
+  },2450);
+
+  /* Detonation at 3.20s (strictly >= 3.0s suspense delay!): supernova flash + slow-mo flip + live video! */
+  setTimeout(()=>{
+    if(!urActive)return;
+    cer.classList.add("revealed");
+    const vid=$("urFrontMedia").querySelector("video");
+    if(vid){vid.currentTime=0;vid.play().catch(()=>{})}
+    flashScreen();
+    ssrBurst(window.innerWidth/2,window.innerHeight/2,true);
+    burstAt(window.innerWidth/2,window.innerHeight/2,165);
+    sound.urReveal();
+    haptic([40,50,90,40,120]);
+    onDone();
+  },3200);
+}
+function closeUrCeremony(goDetail){
+  if(!urActive)return;
+  const idx=urCurrentIdx;
+  urActive=false;urCurrentIdx=-1;
+  const cer=$("urCeremony");
+  cer.classList.remove("show","phase-1","phase-2","phase-3","revealed");
+  cer.setAttribute("aria-hidden","true");
+  $("urFrontMedia").innerHTML="";
+  if(goDetail&&idx>=0){urQueue=[];openDetail(idx,"reveal");return}
+  if(urQueue.length){const next=urQueue.shift();setTimeout(()=>next(),220)}
+}
+$("urCloseBtn").onclick=()=>{sound.tick();closeUrCeremony(false)};
+$("urInspectBtn").onclick=()=>{sound.tick();closeUrCeremony(true)};
+
 function flipOne(i){if(flipped.has(i))return;flipped.add(i);const c=five[i],el=$("fiveRow").children[i];el.classList.add("dealt");
-  const reveal=()=>{sound.flip(c.rarity);el.classList.add("flipped","rar-"+c.rarity.toLowerCase());el.setAttribute("aria-label",c.name);const isNew=!collected.has(c.id);collected.add(c.id);cardCounts[c.id]=(cardCounts[c.id]||0)+1;saveState();const front=el.querySelector(".flip-side.front");if(front){let b=front.querySelector(".pull-badge");if(!b){b=document.createElement("span");front.append(b)}b.className="pull-badge "+(isNew?"is-new":"is-dup");b.textContent=isNew?"NEW":"×"+cardCounts[c.id]}const rect=el.getBoundingClientRect();burstAt(rect.left+rect.width/2,rect.top+rect.height/2,c.rarity==="UR"?120:c.rarity==="SSR"?90:26);if(c.rarity==="UR"){flashScreen();ssrBurst(rect.left+rect.width/2,rect.top+rect.height/2,true);haptic([30,60,90])}else if(c.rarity==="SSR"){ssrBurst(rect.left+rect.width/2,rect.top+rect.height/2,false);haptic(24)}else haptic(8);notify("获得 "+c.rarity+" · "+c.name)};
-  if(c.rarity==="UR"||c.rarity==="SSR"){const isUR=c.rarity==="UR";el.classList.add("charging");sound.charge();haptic(isUR?[10,60,10,60,10]:[10,50,15]);setTimeout(()=>{el.classList.remove("charging");reveal()},isUR?680:520)}else reveal()}
+  const commitCard=(silent)=>{
+    el.classList.add("flipped","rar-"+c.rarity.toLowerCase());el.setAttribute("aria-label",c.name);
+    const isNew=!collected.has(c.id);collected.add(c.id);cardCounts[c.id]=(cardCounts[c.id]||0)+1;saveState();
+    const front=el.querySelector(".flip-side.front");
+    if(front){let b=front.querySelector(".pull-badge");if(!b){b=document.createElement("span");front.append(b)}b.className="pull-badge "+(isNew?"is-new":"is-dup");b.textContent=isNew?"NEW":"×"+cardCounts[c.id]}
+    if(!silent){
+      sound.flip(c.rarity);
+      const rect=el.getBoundingClientRect();
+      burstAt(rect.left+rect.width/2,rect.top+rect.height/2,c.rarity==="SSR"?90:26);
+      if(c.rarity==="SSR"){ssrBurst(rect.left+rect.width/2,rect.top+rect.height/2,false);haptic(24)}else haptic(8);
+    }
+    notify((c.rarity==="UR"?"✦ UR 终极降临！":"获得 "+c.rarity+" · ")+c.name);
+  };
+  if(c.rarity==="UR"){
+    const start=()=>runUrCeremony(i,()=>commitCard(true));
+    if(urActive)urQueue.push(start);else start();
+    return;
+  }
+  if(c.rarity==="SSR"){el.classList.add("charging");sound.charge();haptic([10,50,15]);setTimeout(()=>{el.classList.remove("charging");commitCard(false)},520)}
+  else commitCard(false);
+}
 function resetOrbit(yaw=0){orbit3d.dragging=false;orbit3d.yaw=yaw;orbit3d.pitch=0;orbit3d.vy=0;orbit3d.vx=0}
 function syncAngleSlider(deg){let a=((deg+180)%360+360)%360-180;values.angle=Math.round(a);const inp=$("opt-angle"),out=$("out-angle");if(inp)inp.value=values.angle;if(out)out.textContent=values.angle}
 function openDetail(index,source){detailSource=source;detailDeck=source==="reveal"?five:[cards[index]];detailIndex=source==="reveal"?index:0;viewMode="normal";lightMode="auto";values={...defaults};resetOrbit(0);tilt.x=0;tilt.y=0;renderSliders();renderDetail();showScreen("detailScreen")}
@@ -1310,7 +1469,7 @@ packEl.addEventListener("pointerdown",e=>{if(opening)return;const r=packEl.getBo
 function endTearDrag(cancel){if(!tearStart)return;const moved=tearStart.moved,top=tearStart.top;tearStart=null;tear.dragging=false;tear.dy=0;if(opening)return;if(moved){suppressClick=true;setTimeout(()=>suppressClick=false,350)}if(moved&&top){if(tear.p>=.6&&!cancel)tear.auto=true;else{tear.target=tear.p;if(tear.p>0)sound.settle()}kickTear()}}
 packEl.addEventListener("pointerup",()=>endTearDrag(false));packEl.addEventListener("pointercancel",()=>endTearDrag(true));
 packEl.onclick=()=>{if(!suppressClick&&!opening)openPack()};packEl.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPack()}};
-$("flipAll").onclick=()=>{const rank={N:0,R:1,SR:2,SSR:3,UR:4};[...five.keys()].filter(i=>!flipped.has(i)).sort((a,b)=>rank[five[a].rarity]-rank[five[b].rarity]).forEach((i,k)=>setTimeout(()=>flipOne(i),k*(five.length>5?145:260)))};$("drawAgain").onclick=()=>{if(!opening)resetTear();showScreen("packScreen")};$("detailBack").onclick=()=>showScreen(detailSource==="book"?"bookScreen":detailSource==="bag"?"bagScreen":"revealScreen");
+$("flipAll").onclick=()=>{const rank={N:0,R:1,SR:2,SSR:3,UR:4};const pending=[...five.keys()].filter(i=>!flipped.has(i)).sort((a,b)=>rank[five[a].rarity]-rank[five[b].rarity]);const nonUr=pending.filter(i=>five[i].rarity!=="UR"),urs=pending.filter(i=>five[i].rarity==="UR");const step=five.length>5?140:240;nonUr.forEach((i,k)=>setTimeout(()=>flipOne(i),k*step));const urDelay=nonUr.length?(nonUr.length*step+(nonUr.some(i=>five[i].rarity==="SSR")?900:350)):0;urs.forEach(i=>setTimeout(()=>flipOne(i),urDelay))};$("drawAgain").onclick=()=>{if(!opening)resetTear();showScreen("packScreen")};$("detailBack").onclick=()=>showScreen(detailSource==="book"?"bookScreen":detailSource==="bag"?"bagScreen":"revealScreen");
 $("materialGrid").onclick=e=>{const b=e.target.closest("button[data-material]");if(b){sound.tick();setMaterial(b.dataset.material)}};
 $("viewModes").onclick=e=>{const b=e.target.closest("button[data-view]");if(b){sound.tick();setView(b.dataset.view)}};
 $("lightModes").onclick=e=>{const b=e.target.closest("button[data-light]");if(b){sound.tick();setLight(b.dataset.light)}};
