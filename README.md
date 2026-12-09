@@ -1,6 +1,6 @@
 # AI ORIGIN · 3D Cyber Gacha Simulator
 
-> **Zero-framework single-file HTML** 3D collectible trading card simulator featuring 8 AI character factions (31 HD cards), Apple-style Liquid Glass UI, stick-slip damped foil pack tearing, procedural Web Audio API sound synthesis, 5 optical craft materials, 360° 3D card inspection, and a Stardust dismantling/crafting loop.
+> **Zero-framework single-file HTML** 3D collectible trading card simulator featuring 8 AI character factions (32 HD cards), Apple-style Liquid Glass UI, stick-slip damped foil pack tearing, procedural Web Audio API sound synthesis, 5 optical craft materials, 360° 3D card inspection, and a Stardust dismantling/crafting loop.
 
 [中文简介](#中文简介) · [Screenshots](#screenshots) · [Features](#features) · [Quick Start](#quick-start) · [Drop Rates & Pity](#drop-rates--pity) · [Tests](#automated-tests)
 
@@ -8,7 +8,7 @@
 
 ## Screenshots
 
-| Pack Opening (Liquid Glass + 5/10 Pull) | 3D Optical Atelier (360° & 5 Craft Materials) | Starlight Collector Binder (31 HD Cards) |
+| Pack Opening (Liquid Glass + 5/10 Pull) | 3D Optical Atelier (360° & 5 Craft Materials) | Starlight Collector Binder (32 HD Cards) |
 | :---: | :---: | :---: |
 | ![Pack Opening](./docs/screenshots/pack-desktop.png) | ![3D Studio](./docs/screenshots/studio-3d.png) | ![Collector Binder](./docs/screenshots/binder-desktop.png) |
 
@@ -21,7 +21,7 @@
 - **5 Physical Craft Materials & 360° Optical Atelier**:
   - `冷烫` (Brushed Cold Foil) · `折光星闪` (Starlight Refraction) · `八色炫彩` (Localized Prismatic Rainbow) · `光刻浮雕` (Engraved Guilloché Relief) · `流沙反射` (Canvas Quicksand Glitter)
   - Full **360° drag-to-spin with inertia**, **360° continuous turntable**, real 3D metallic gold rim thickness, real-time optical sliders, and **Pure Showcase Mode** (`✦ 纯净展厅`).
-- **31 Built-in AI Character Cards + Custom Image/GIF Upload**:
+- **32 Built-in AI Character Cards + Custom Image/GIF Upload**:
   - Covers 8 AI factions: **ChatGPT · Claude · Gemini · DeepSeek · Qwen · Grok · GLM · Kimi** across `N (Origin)` · `R (Sprout)` · `SR (Chibi)` · `SSR (Awakening)`.
   - Upload local PNG/JPG/WebP or animated **GIF** cards directly into the binder and gacha pool.
 - **Stardust Backpack & Crafting Loop**: Dismantle duplicate copies into Stardust (`✦`) while automatically keeping at least 1 copy of every unlocked card, then craft uncollected cards (`120 ✦`) or guaranteed SSRs (`300 ✦`).
@@ -47,10 +47,10 @@ npm run serve
 
 | Rarity | Tier | Pool Count | Weight / Card | Single-Draw Rate | Dismantle Yield |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **N** | 原初 Origin | 8 | 10 | **37.56%** | `+10 ✦` |
-| **R** | 萌芽 Sprout | 8 | 8 | **30.05%** | `+25 ✦` |
-| **SR** | 幼生 Chibi | 8 | 6 | **22.54%** | `+60 ✦` |
-| **SSR** | 觉醒 Awakening | 7 | 3 | **9.86%** | `+180 ✦` |
+| **N** | 原初 Origin | 8 | 10 | **37.04%** | `+10 ✦` |
+| **R** | 萌芽 Sprout | 8 | 8 | **29.63%** | `+25 ✦` |
+| **SR** | 幼生 Chibi | 8 | 6 | **22.22%** | `+60 ✦` |
+| **SSR** | 觉醒 Awakening | 8 | 3 | **11.11%** | `+180 ✦` |
 | **UR** | 隐藏 Custom | — | 1 | Custom Upload | `+400 ✦` |
 
 - **Duplicates Allowed**: Every pull inside a 5-card or 10-card pack is rolled independently.
@@ -77,7 +77,7 @@ Verifies:
 
 ## 中文简介
 
-**AI ORIGIN** 是一个零框架、单文件 HTML 实现的 **3D 赛博抽卡模拟器**，内置 8 大 AI 阵营共 31 张高清典藏卡面，包含液态玻璃弹性滑动 UI、真实物理阻尼撕卡包、Web Audio 实时合成锡箔音效、5 种实体卡面工艺、360° 立体金边展厅、SSR 全屏扩散闪光演出，以及多余卡牌分解攒星尘合成 SSR 的完整闭环。
+**AI ORIGIN** 是一个零框架、单文件 HTML 实现的 **3D 赛博抽卡模拟器**，内置 8 大 AI 阵营共 32 张高清典藏卡面，包含液态玻璃弹性滑动 UI、真实物理阻尼撕卡包、Web Audio 实时合成锡箔音效、5 种实体卡面工艺、360° 立体金边展厅、SSR 全屏扩散闪光演出，以及多余卡牌分解攒星尘合成 SSR 的完整闭环。
 
 ## License
 

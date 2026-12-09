@@ -27,7 +27,7 @@ test('inline JavaScript parses cleanly without syntax errors', () => {
 test('all 31 card assets, pack covers, and card back exist on disk', () => {
   const script = extractScript(html);
   const palettes = extractPalettes(script);
-  assert.equal(palettes.length, 31, 'Expected 31 built-in AI ORIGIN cards');
+  assert.equal(palettes.length, 32, 'Expected 32 built-in AI ORIGIN cards');
 
   for (const required of ['assets/pack-cover.jpg', 'assets/pack-cover-10.jpg', 'assets/card-back.jpg']) {
     const fp = path.join(ROOT, required);
@@ -65,10 +65,10 @@ test('weighted single-draw probabilities match theoretical distribution (100,000
   }
 
   // Theoretical: N=80/213 (37.56%), R=64/213 (30.05%), SR=48/213 (22.54%), SSR=21/213 (9.86%)
-  assert.ok(Math.abs(counts.N / N_ROLLS - 80 / 213) < 0.008, `N rate out of tolerance: ${counts.N / N_ROLLS}`);
-  assert.ok(Math.abs(counts.R / N_ROLLS - 64 / 213) < 0.008, `R rate out of tolerance: ${counts.R / N_ROLLS}`);
-  assert.ok(Math.abs(counts.SR / N_ROLLS - 48 / 213) < 0.008, `SR rate out of tolerance: ${counts.SR / N_ROLLS}`);
-  assert.ok(Math.abs(counts.SSR / N_ROLLS - 21 / 213) < 0.006, `SSR rate out of tolerance: ${counts.SSR / N_ROLLS}`);
+  assert.ok(Math.abs(counts.N / N_ROLLS - 80 / 216) < 0.008, `N rate out of tolerance: ${counts.N / N_ROLLS}`);
+  assert.ok(Math.abs(counts.R / N_ROLLS - 64 / 216) < 0.008, `R rate out of tolerance: ${counts.R / N_ROLLS}`);
+  assert.ok(Math.abs(counts.SR / N_ROLLS - 48 / 216) < 0.008, `SR rate out of tolerance: ${counts.SR / N_ROLLS}`);
+  assert.ok(Math.abs(counts.SSR / N_ROLLS - 24 / 216) < 0.006, `SSR rate out of tolerance: ${counts.SSR / N_ROLLS}`);
 });
 
 test('3-pack SSR+ pity guarantee never violates across 10,000 packs & allows duplicates', () => {
