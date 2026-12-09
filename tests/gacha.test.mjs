@@ -29,7 +29,7 @@ test('all 40 card assets, 8 living UR videos, pack covers, and card back exist o
   const palettes = extractPalettes(script);
   assert.equal(palettes.length, 40, 'Expected 40 built-in AI ORIGIN cards (8 living URs + 32 standard)');
 
-  for (const required of ['assets/pack-cover.jpg', 'assets/pack-cover-10.jpg', 'assets/card-back.jpg']) {
+  for (const required of ['assets/pack-cover.webp', 'assets/pack-cover-10.webp', 'assets/card-back.webp']) {
     const fp = path.join(ROOT, required);
     assert.ok(fs.existsSync(fp) && fs.statSync(fp).size > 1024, `Missing or empty asset: ${required}`);
   }
@@ -40,6 +40,10 @@ test('all 40 card assets, 8 living UR videos, pack covers, and card back exist o
     const rel = card.image.replace(/^\.\//, '');
     const fp = path.join(ROOT, rel);
     assert.ok(fs.existsSync(fp) && fs.statSync(fp).size > 1024, `Missing card image: ${rel}`);
+    if (rel.startsWith('assets/cards/')) {
+      const thFp = path.join(ROOT, rel.replace('assets/cards/', 'assets/thumbs/'));
+      assert.ok(fs.existsSync(thFp) && fs.statSync(thFp).size > 1024, `Missing card thumb: ${thFp}`);
+    }
     if (card.video) { const vfp = path.join(ROOT, card.video.replace(/^\.\//, '')); assert.ok(fs.existsSync(vfp) && fs.statSync(vfp).size > 10000, `Missing living card video: ${card.video}`); }
     assert.ok(!seenNos.has(card.no), `Duplicate card serial number: ${card.no}`);
     seenNos.add(card.no);
